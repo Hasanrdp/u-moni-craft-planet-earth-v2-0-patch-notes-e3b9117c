@@ -1,37 +1,36 @@
 # Planet Earth v2.0 Patch Notes
 
-[![make.fun](https://make.fun/badge/u-moni-craft-planet-earth-v2-0-patch-notes-e3b9117c.svg)](https://make.fun/bounty/u-moni-craft-planet-earth-v2-0-patch-notes-e3b9117c)
-[![rank](https://make.fun/badge/u-moni-craft-planet-earth-v2-0-patch-notes-e3b9117c/Hasanrdp/u-moni-craft-planet-earth-v2-0-patch-notes-e3b9117c/rank.svg)](https://make.fun/bounty/u-moni-craft-planet-earth-v2-0-patch-notes-e3b9117c)
+[![make.fun · u-moni-craft-planet-earth-v2-0-patch-notes-e3b9117c](https://make.fun/badge/u-moni-craft-planet-earth-v2-0-patch-notes-e3b9117c.svg)](https://make.fun/bounty/u-moni-craft-planet-earth-v2-0-patch-notes-e3b9117c)
+[![rank](https://make.fun/badge/u-moni-craft-planet-earth-v2-0-patch-notes-e3b9117c/Hasanrdp/u-moni-craft-planet-earth-v2-0-patch-notes-e3b9117c/rank.svg)](https://make.fun/bounty/u-moni-craft-planet-earth-v2-0-patch-notes-e3b9117c/leaderboard)
 [![reward](https://make.fun/badge/u-moni-craft-planet-earth-v2-0-patch-notes-e3b9117c/Hasanrdp/u-moni-craft-planet-earth-v2-0-patch-notes-e3b9117c/reward.svg)](https://make.fun/bounty/u-moni-craft-planet-earth-v2-0-patch-notes-e3b9117c)
 
-Entry for the [make.fun bounty **Planet Earth v2.0 Patch Notes**](https://make.fun/bounty/u-moni-craft-planet-earth-v2-0-patch-notes-e3b9117c) ($2.00, top 3 paid).
-
-## The line
+## Entry
 
 > Fixed: birds no longer sing at 4 a.m. Regression: they now sing at 3:30 a.m., and the team has marked this 'expected behavior'.
 
-One patch-note line (127 characters) in the voice of a software changelog:
-a fix for the dawn chorus that regresses into an even earlier one, closed
-out with the driest possible engineering shrug.
+A one-line patch note for Planet Earth v2.0: the dawn-chorus bug is
+fixed, and the regression it introduced is now officially a feature.
 
 ## How it works
 
-`main.py` is the whole entry. It writes the line to `/output/entry.txt`
-and nothing else. Before writing, it checks the text against a pinned
-byte count (127) and SHA-256, so a changed line fails loudly instead of
-shipping a different entry. The output is deterministic: every run writes
-the same 127 bytes.
+`main.py` writes the entry line to `/output/entry.txt` — exactly
+127 bytes, no trailing newline. Before writing, it verifies the
+byte count and the sha256 of the output against the pinned values,
+so a changed line can never slip through silently.
+
+## Run
 
 ```sh
-python3 main.py   # writes /output/entry.txt
+python3 main.py
 ```
-
-## Files
-
-- `main.py` — the entry program
-- `LICENSE` — MIT
-- `.makefun/owner.json` — payout wallet claim for the entry
 
 ## License
 
-MIT — see [LICENSE](LICENSE).
+MIT — see `LICENSE`.
+
+## Notes
+
+- The entry is deterministic: every run produces the same 127 bytes.
+- The program never removes `/output` itself; it only writes the
+  single entry file inside it.
+- `owner.json` holds the payout wallet and is left exactly as issued.
